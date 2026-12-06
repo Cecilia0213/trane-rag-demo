@@ -30,6 +30,12 @@ Each result shows its status, answer and citations. To export the audit events, 
 python trane_rag_demo.py --audit-out audit.jsonl
 ```
 
+## Demo test results
+
+The local run passed 16 scenario checks and one audit check using synthetic data.
+
+![Python demo test results](./demo-test-results.png)
+
 ## How to read the code
 
 - [trane_rag_demo.py](trane_rag_demo.py) contains the retrieval logic, answer rules, citation handling, audit logging and built-in checks.
