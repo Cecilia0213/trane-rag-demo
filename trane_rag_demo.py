@@ -15,7 +15,9 @@ from pathlib import Path
 
 
 class Demo:
+    """Run the permission-aware Q&A demo with synthetic accounts and documents."""
     def __init__(self, fixture):
+        """Load the fixture and initialize request tracking, conversations, and audit events."""
         self.accounts = {
             name: set(groups) for name, groups in fixture["accounts"].items()
         }
@@ -27,10 +29,12 @@ class Demo:
         self.policy_revision = 1
 
     def revoke(self, account, group):
+        """Remove an account from a group and advance the demo policy version."""
         self.accounts[account].remove(group)
         self.policy_revision += 1
 
     def can_read(self, account, doc):
+        """Check whether the account can read the document and its parent, if any."""
         if not self.accounts[account].intersection(doc["groups"]):
             return False
         parent = doc.get("parent_id")
@@ -39,6 +43,7 @@ class Demo:
 
     def retrieve(self, question, account, topic, as_of=None):
         # Apply current permissions and the historical cutoff before ranking or expanding.
+        """Return keyword matches and related evidence within current access and any date cutoff."""
         available = [
             doc for doc in self.documents.values()
             if self.can_read(account, doc)
@@ -63,6 +68,7 @@ class Demo:
         return seeds, sorted(current, key=lambda doc: datetime.fromisoformat(doc["time"]))
 
     def ask(self, question, account, conversation_id=None, *, as_of=None):
+        """Answer a question or follow-up and record the evidence and outcome under one request ID."""
         cutoff = date.fromisoformat(as_of) if as_of else None
         self.request_count += 1
         request_id = f"q-{self.request_count:03d}"
@@ -121,6 +127,7 @@ class Demo:
         }
 
     def record(self, request_id, account, conversation_id, stage, **details):
+        """Append an audit event for one stage of a request."""
         self.audit.append({
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "request_id": request_id, "staff_alias": account,
@@ -130,6 +137,7 @@ class Demo:
 
 
 def citation(doc):
+    """Build the citation returned for a source document."""
     return {
         "id": doc["id"], "source_type": doc["type"], "title": doc["title"],
         "source_time": doc["time"], "location": doc["location"],
@@ -139,12 +147,14 @@ def citation(doc):
 
 
 def source_version(doc):
+    """Return the source ID, version, and location for the audit trail."""
     return {
         "id": doc["id"], "version": doc.get("version", "v1"), "location": doc["location"],
     }
 
 
 def answer_pricing(question, evidence):
+    """Resolve the pricing decision from visible proposals, approvals, and revisions."""
     proposals = {doc["id"]: doc for doc in evidence if "proposal" in doc}
     approvals = [doc for doc in evidence if doc.get("approves") in proposals]
     if not approvals:
@@ -179,6 +189,7 @@ def answer_pricing(question, evidence):
 
 
 def answer_attachment(_question, evidence):
+    """Find the approved specification by matching its attachment ID, parent, and content hash."""
     attachments = {doc["id"]: doc for doc in evidence if "mock_file_payload" in doc}
     approved = {}
     for doc in evidence:
@@ -204,6 +215,7 @@ def answer_attachment(_question, evidence):
 
 
 def answer_alarm_relay(_question, evidence):
+    """Identify the relay and confirm its protocol using the linked image and matching manual."""
     sources = {doc["id"]: doc for doc in evidence}
     email = next(doc for doc in evidence if "source_refs" in doc)
     linked = [sources[ref] for ref in email["source_refs"] if ref in sources]
@@ -221,7 +233,9 @@ def answer_alarm_relay(_question, evidence):
 
 
 def run_checks(demo):
+    """Run the synthetic question scenarios and verify the audit trail."""
     def record(label, result, expected, cited, *, status="answered", excluded=()):
+        """Check the scenario result and print its status, answer, and citations."""
         assert result["status"] == status, (label, result)
         assert all(value in result["answer"] for value in expected), (label, result)
         assert {doc["id"] for doc in result["citations"]} == set(cited), (label, result)
@@ -307,6 +321,7 @@ def run_checks(demo):
 
 
 def main():
+    """Load the sample data, run the checks, and optionally export the audit trail."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit-out", type=Path, help="Optional path for synthetic JSONL audit events")
     args = parser.parse_args()
