@@ -1,0 +1,324 @@
+{
+  "provenance": "Synthetic documents and accounts for the Trane assessment. All amounts, approvals, specifications and protocol details are fictional. The screenshot contains prepared OCR and caption text. The same-name PDF records contain mock file payloads.",
+  "accounts": {
+    "new_hire": [
+      "employees"
+    ],
+    "sales": [
+      "employees",
+      "sales"
+    ],
+    "project": [
+      "employees",
+      "sales",
+      "pricing",
+      "engineering"
+    ]
+  },
+  "documents": [
+    {
+      "id": "D1",
+      "topic": "onboarding",
+      "type": "pdf",
+      "title": "New Starter Guide",
+      "time": "2025-07-01T09:00:00+08:00",
+      "location": "page 2",
+      "groups": [
+        "employees"
+      ],
+      "terms": [
+        "入职",
+        "第一天",
+        "onboarding"
+      ],
+      "text": "入职第一天请在 IT 服务台开通企业账号，然后完成信息安全培训。"
+    },
+    {
+      "id": "D2",
+      "topic": "cross_team",
+      "thread": "lab-support",
+      "type": "email",
+      "title": "Product X lab support directory",
+      "time": "2025-08-20T09:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "employees"
+      ],
+      "terms": [
+        "跨团队",
+        "测试环境",
+        "谁负责",
+        "lab"
+      ],
+      "text": "产品 X 的测试环境由平台工程团队负责。"
+    },
+    {
+      "id": "D3",
+      "topic": "cross_team",
+      "thread": "lab-support",
+      "reply_to": "D2",
+      "type": "email",
+      "title": "Re: Product X lab support directory",
+      "time": "2025-08-21T09:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "employees"
+      ],
+      "terms": [],
+      "text": "申请测试环境请在服务台选择「平台工程 / 测试环境访问」。"
+    },
+    {
+      "id": "M1",
+      "topic": "pricing",
+      "thread": "product-x-q3-pricing",
+      "type": "email",
+      "title": "Product X pricing proposal v2",
+      "time": "2025-08-25T09:00:00+08:00",
+      "location": "paragraph 2",
+      "groups": [
+        "sales",
+        "pricing"
+      ],
+      "terms": [
+        "调价",
+        "pricing",
+        "最终决定"
+      ],
+      "text": "建议产品 X 在 2025 年第三季度提价 5%。华东客户从 2025 年 9 月 15 日起执行。",
+      "proposal": {
+        "increase": "5%",
+        "region": "华东",
+        "effective_date": "2025-09-15"
+      }
+    },
+    {
+      "id": "M2",
+      "topic": "pricing",
+      "thread": "product-x-q3-pricing",
+      "reply_to": "M1",
+      "type": "email",
+      "title": "Approval of proposal v2",
+      "time": "2025-08-26T10:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "pricing"
+      ],
+      "terms": [],
+      "text": "已批准。按调价方案 v2 执行。",
+      "approves": "M1"
+    },
+    {
+      "id": "M3",
+      "topic": "pricing",
+      "thread": "product-x-q3-pricing",
+      "reply_to": "M2",
+      "type": "email",
+      "title": "Approved distributor revision",
+      "time": "2025-09-10T14:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "pricing"
+      ],
+      "terms": [],
+      "text": "已批准：华东经销商延至 2025 年 9 月 22 日执行。其他华东客户维持原日期。",
+      "revision": {
+        "approves": "M2",
+        "region": "华东",
+        "customer_group": "经销商",
+        "effective_date": "2025-09-22"
+      }
+    },
+    {
+      "id": "D4",
+      "topic": "policy",
+      "type": "pdf",
+      "title": "Travel Expense Policy",
+      "time": "2025-07-01T09:00:00+08:00",
+      "location": "page 6, lodging table",
+      "groups": [
+        "employees"
+      ],
+      "terms": [
+        "报销",
+        "住宿",
+        "lodging"
+      ],
+      "text": "国内普通城市住宿报销上限为每间每晚 450 元。"
+    },
+    {
+      "id": "D5",
+      "topic": "product",
+      "type": "pdf",
+      "title": "Product X Service Manual",
+      "time": "2025-08-01T09:00:00+08:00",
+      "location": "page 8, service overview",
+      "groups": [
+        "employees"
+      ],
+      "terms": [
+        "手册",
+        "产品资料",
+        "manual"
+      ],
+      "text": "产品 X 的维护步骤和建议检查周期见本手册第 8 页的维修概览。",
+      "version": "v3"
+    },
+    {
+      "id": "D6",
+      "topic": "architecture",
+      "type": "image",
+      "title": "Product X Architecture Screenshot",
+      "time": "2025-08-01T09:00:00+08:00",
+      "location": "Product X Service Manual, page 9, figure 2",
+      "groups": [
+        "engineering"
+      ],
+      "parent_id": "D5",
+      "terms": [
+        "截图",
+        "架构",
+        "组件",
+        "screenshot"
+      ],
+      "text": "图示：API 网关接收请求并转发 Product X 告警；控制服务执行设备协调；遥测存储保存设备状态。",
+      "version": "v3",
+      "relay_component": "API 网关"
+    },
+    {
+      "id": "D7",
+      "topic": "alarm_relay",
+      "type": "email",
+      "title": "Product X alarm relay reference",
+      "time": "2025-08-22T09:00:00+08:00",
+      "location": "paragraph 2",
+      "version": "v1",
+      "groups": [
+        "sales",
+        "engineering"
+      ],
+      "terms": [
+        "告警",
+        "alarm relay",
+        "什么协议"
+      ],
+      "text": "Product X v3 的告警转发组件见架构图；协议见同版本手册第 12 页。",
+      "source_refs": [
+        "D6",
+        "D8"
+      ]
+    },
+    {
+      "id": "D8",
+      "topic": "alarm_relay",
+      "type": "pdf",
+      "title": "Product X Service Manual v3",
+      "time": "2025-08-01T09:00:00+08:00",
+      "location": "page 12, alarm interface",
+      "version": "v3",
+      "groups": [
+        "engineering"
+      ],
+      "terms": [],
+      "text": "Product X 告警转发接口使用 MQTT 协议。",
+      "relay_component": "API 网关",
+      "protocol": "MQTT"
+    },
+    {
+      "id": "S1",
+      "topic": "spec_attachment",
+      "thread": "product-x-spec",
+      "type": "email",
+      "title": "Product X 规格书 v1 提审",
+      "time": "2025-09-01T09:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "sales",
+        "engineering"
+      ],
+      "terms": [],
+      "text": "请审核附件中的 Product X 规格书 v1。"
+    },
+    {
+      "id": "P1",
+      "topic": "spec_attachment",
+      "thread": "product-x-spec",
+      "type": "pdf",
+      "title": "Product_X_Spec.pdf",
+      "version": "v1",
+      "time": "2025-09-01T09:00:00+08:00",
+      "location": "page 12",
+      "groups": [
+        "sales",
+        "engineering"
+      ],
+      "parent_id": "S1",
+      "terms": [
+        "压力上限",
+        "pressure limit",
+        "product_x_spec.pdf"
+      ],
+      "text": "第 12 页：压力上限为 8 bar。",
+      "mock_file_payload": "Product X 规格书 v1\n第 12 页：压力上限为 8 bar。",
+      "pressure_limit": "8 bar"
+    },
+    {
+      "id": "S2",
+      "topic": "spec_attachment",
+      "thread": "product-x-spec",
+      "type": "email",
+      "title": "Product X 规格书 v1 批准邮件",
+      "time": "2025-09-03T09:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "engineering"
+      ],
+      "terms": [],
+      "reply_to": "S1",
+      "text": "已批准 S1 所附 Product_X_Spec.pdf v1，对外使用上限为 8 bar。",
+      "attachment_approval": {
+        "attachment_id": "P1",
+        "parent_id": "S1",
+        "sha256": "45ec4a18e9c47a02359d5148f2a8d6e7c30e6a63cef79fd43ea679821baef51d"
+      }
+    },
+    {
+      "id": "S3",
+      "topic": "spec_attachment",
+      "thread": "product-x-spec",
+      "type": "email",
+      "title": "Product X 规格书 v2 草稿",
+      "time": "2025-09-12T09:00:00+08:00",
+      "location": "paragraph 1",
+      "groups": [
+        "sales",
+        "engineering"
+      ],
+      "terms": [],
+      "reply_to": "S2",
+      "text": "附件为新版草稿，等待审批。"
+    },
+    {
+      "id": "P2",
+      "topic": "spec_attachment",
+      "thread": "product-x-spec",
+      "type": "pdf",
+      "title": "Product_X_Spec.pdf",
+      "version": "v2",
+      "time": "2025-09-12T09:00:00+08:00",
+      "location": "page 12",
+      "groups": [
+        "sales",
+        "engineering"
+      ],
+      "parent_id": "S3",
+      "terms": [
+        "压力上限",
+        "pressure limit",
+        "product_x_spec.pdf"
+      ],
+      "text": "第 12 页：草稿拟将压力上限改为 10 bar。",
+      "mock_file_payload": "Product X 规格书 v2 草稿\n第 12 页：拟将压力上限改为 10 bar。",
+      "pressure_limit": "10 bar"
+    }
+  ]
+}
